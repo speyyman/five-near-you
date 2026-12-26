@@ -3,6 +3,8 @@
 Vets and pet shops sponsor rescue pets in their own state, five at a time. Built for the PetFinder.my AI Fur Good hackathon.
 The demo uses fictional pets and simulated payments. No money moves.
 
+Live demo: https://five-near-you.pages.dev
+
 - `web/`: the static demo. The photo model runs in the visitor's browser.
 - `notebook/five_near_you.ipynb`: training, validation, simulation and costs, end to end on Kaggle.
 - `src/`: the scripts used while developing the model.
@@ -25,7 +27,7 @@ Code is MIT. See `NOTICE.md` for third-party parts. Competition data is not incl
 
 ## Demo
 
-    .venv/bin/python src/export.py            # writes web/model/attention_int8.onnx (25 MB)
+    .venv/bin/python src/export.py            # writes web/model/attention_int8.onnx.gz (18 MB)
     node --test tests/groups.test.mjs
     python3 -m http.server 8765 --bind 127.0.0.1    # then open http://localhost:8765/web/
 

@@ -76,11 +76,14 @@ $("pay").onclick = () => {
 $("f").onsubmit = e => e.preventDefault();
 $("f").oninput = e => { if (e.target.id === "shop") return; $("receipt").replaceChildren(); draw(); };
 
-let worker, calls = new Map(), n = 0;
+let worker, calls = new Map(), n = 0, percent = 0;
+const status = () => percent < 100 ? `Downloading the photo model, first time only: ${percent}% of 18 MB.` : "Nearly there.";
 function score(blob) {
   if (!worker) {
     worker = new Worker("scorer.js", { type: "module" });
-    worker.onmessage = ({ data }) => { calls.get(data.id)?.(data); calls.delete(data.id); };
+    worker.onmessage = ({ data }) => {
+      if ("progress" in data) { percent = data.progress; const e = $("progress"); if (e) e.textContent = status(); return; }
+      calls.get(data.id)?.(data); calls.delete(data.id); };
     worker.onerror = () => { calls.forEach(f => f({ error: "worker failed" })); calls.clear(); worker = null; };
   }
   return new Promise(r => { calls.set(++n, r); worker.postMessage({ id: n, blob }); });
@@ -97,6 +100,7 @@ const same = (a, b) => a.filter((v, i) => v !== b[i]).length <= 3;
 
 function say(title, ...lines) { const b = el("div", null, "box"); b.append(el("h3", title), ...lines.map(l => el("p", l))); $("result").replaceChildren(b); return b; }
 
+$("photo").onchange = e => { if (e.target.files.length) score(); }; // start the model download early
 $("add").onsubmit = async e => {
   e.preventDefault();
   const file = $("photo").files[0], name = $("name").value.trim(), state = $("petstate").value;
@@ -104,13 +108,13 @@ $("add").onsubmit = async e => {
   if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return say("Use a JPEG, PNG or WebP photo");
   if (file.size > MAX_MB * 1e6) return say(`Use a photo under ${MAX_MB} MB`);
   if (added.length >= MAX_ADDED) return say(`This demo takes ${MAX_ADDED} added pets`, "Reset the demo to add more.");
-  $("go").disabled = true; say("Checking the photo", "The first check downloads the 25 MB model.");
+  $("go").disabled = true; say("Checking the photo", status()).lastChild.id = "progress";
   try {
     let hash; try { hash = await dhash(file); } catch { return say("This photo could not be opened", "Try another file."); }
     const twin = added.find(p => same(p.hash, hash));
     if (twin) return say("This photo is already used", `It belongs to ${twin.name}. Each pet needs its own photo.`);
     const r = await score(file);
-    if (r.error) return say("The photo could not be checked", "Reload the page and try again.");
+    if (r.error) return say("The photo could not be checked", "Check your connection and try again.");
     const pet = { id: `u${added.length}`, name, state, kind: "Pet", need: "Check-up", score: r.score, hash, photo: URL.createObjectURL(file) };
     added.push(pet); regroup();
     const g = world.groups.find(g => g.pets.includes(pet));

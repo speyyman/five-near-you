@@ -5,7 +5,20 @@ ort.env.wasm.numThreads = 1; // more threads need special server headers that fr
 
 const SIZE = 224;
 let session;
-const load = () => session ??= ort.InferenceSession.create(new URL("./model/attention_int8.onnx", import.meta.url).href, { executionProviders: ["wasm"] });
+const load = () => session ??= start().catch(e => { session = null; throw e; }); // a failed download can be tried again
+
+async function start() {
+  const r = await fetch(new URL("./model/attention_int8.onnx.gz", import.meta.url));
+  if (!r.ok) throw new Error(`model download failed: ${r.status}`);
+  const total = Number(r.headers.get("content-length")); let got = 0, shown = -1;
+  const count = new TransformStream({ transform(part, out) {
+    got += part.length; out.enqueue(part);
+    const percent = Math.min(100, Math.floor(100 * got / total));
+    if (total && percent > shown) postMessage({ progress: shown = percent });
+  } });
+  const model = await new Response(r.body.pipeThrough(count).pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+  return ort.InferenceSession.create(new Uint8Array(model), { executionProviders: ["wasm"] });
+}
 
 async function pixels(blob) {
   const full = await createImageBitmap(blob);

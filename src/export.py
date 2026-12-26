@@ -4,7 +4,7 @@ Usage: export.py
 The check uses a head trained without fold 0; the shipped head is then trained on every photo.
 Input: 224x224 RGB pixels 0-255, shape (n, 224, 224, 3). Output: score 1-100. Holds learned weights only, no photo data.
 """
-import time
+import gzip, time
 import numpy as np, onnx, onnxruntime as ort, pandas as pd, timm, torch
 from onnxruntime.quantization import QuantType, quantize_dynamic
 from PIL import Image
@@ -88,4 +88,6 @@ if __name__ == "__main__":
               f"gap to torch mean {abs(p - ref).mean():.2f} max {abs(p - ref).max():.2f}, {(time.time() - t) / len(te) * 1000:.0f} ms a photo")
         f.unlink()
     for f in export(Scorer(np.ones(len(y), bool)), "attention"):
-        print("shipped", f.name, f"{f.stat().st_size / 1e6:.1f} MB")
+        packed = f.with_name(f.name + ".gz")
+        packed.write_bytes(gzip.compress(f.read_bytes(), 9, mtime=0))
+        print("shipped", packed.name, f"{packed.stat().st_size / 1e6:.1f} MB")

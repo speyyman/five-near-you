@@ -6,5 +6,5 @@ kaggle.json
 .env*
 .claude/
 .wrangler/
-web/model/attention.onnx
+web/model/*.onnx
 docs/video.md

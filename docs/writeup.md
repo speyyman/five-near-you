@@ -74,7 +74,7 @@ The benefit is largest when there are few sponsors, which is where any new servi
 | **Kept for pets** | **90%** | **93%** | **95%** |
 | Kept if each rescuer is paid separately | 34% | 37% | 44% |
 
-The site is static files, and Cloudflare Pages does not charge for static requests. The model is one 25 MB file, downloaded only when someone adds a photo. Shrinking it to 8-bit weights changed scores by about 1 point on average and barely changed the error.
+The site is static files, and Cloudflare Pages does not charge for static requests. The model is a 25 MB file, compressed to 18 MB for download, and it is only downloaded when someone adds a photo. Shrinking it to 8-bit weights changed scores by about 1 point on average and barely changed the error.
 
 Payment fees are Stripe Malaysia's published prices on 26 December 2026. The share of users who sponsor is a guess, so I show three. The table assumes one partner clinic in each state. It leaves out staff time and the small server a real service would need for accounts and payments.
 
@@ -100,7 +100,7 @@ Because every pet receives the same amount, a rescuer gains nothing by trying to
 
 ## Links
 
-- Live demo: to add
-- Code: to add
+- Live demo: https://five-near-you.pages.dev
+- Code: https://github.com/speyyman/five-near-you
 - Notebook: attached
 - Video: to add

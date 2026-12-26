@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five Near You</title>
+<meta name="description" content="Vets and pet shops sponsor five nearby pets at a time. Demo with fictional pets and simulated payments.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="notice">Demo. Pets are fictional and payments are simulated. No money moves.</p>
+<main>
+<header>
+  <p class="brand">Five Near You</p>
+  <h1>Your shop.<br>Five pets.<br><em>RM 50 a month.</em></h1>
+  <p class="lead">Vets and pet shops sponsor small groups of rescue pets in their own state. The money is split equally, so the pets people scroll past are funded too.</p>
+</header>
+
+<section id="sponsor" aria-labelledby="h-sponsor">
+  <h2 id="h-sponsor">Sponsor</h2>
+  <form id="f">
+    <label>Your state <select id="state"></select></label>
+    <label>Shop name (optional) <input id="shop" maxlength="40" autocomplete="off"></label>
+    <label>Monthly budget (RM) <input id="budget" type="number" inputmode="numeric" min="0" max="5000" step="10" value="100"></label>
+  </form>
+  <p id="sum" class="sum" role="status"></p>
+  <button id="pay" type="button">Sponsor</button>
+  <div id="receipt" role="status"></div>
+  <div id="groups"></div>
+</section>
+
+<section id="rescuer" aria-labelledby="h-rescuer">
+  <h2 id="h-rescuer">Add a pet</h2>
+  <p class="lead">For rescuers. The photo is checked on your own device and is never uploaded.</p>
+  <form id="add">
+    <label>Photo <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+    <label>Name <input id="name" maxlength="30" required autocomplete="off"></label>
+    <label>State <select id="petstate"></select></label>
+    <button id="go">Check photo and add</button>
+  </form>
+  <div id="result" role="status"></div>
+</section>
+
+<section aria-labelledby="h-how">
+  <h2 id="h-how">How it works</h2>
+  <dl>
+    <dt>Who pays</dt><dd>Vets and pet shops, from a monthly budget they set.</dd>
+    <dt>Who receives</dt><dd>Rescuers, as RM 10 of credit per pet towards its bill at a partner clinic. A clinic is never paid from its own sponsorship.</dd>
+    <dt>What sponsors get</dt><dd>Their shop's name on each pet they fund, seen by people nearby who are looking for a pet.</dd>
+    <dt>Why clinic credit</dt><dd>Sending cash to every rescuer separately would lose most of it to transfer fees.</dd>
+    <dt>Why groups</dt><dd>Sponsors choose a budget, not a favourite. A photo model mixes pets likely to get more and less attention in each group.</dd>
+    <dt>Small states</dt><dd>States with too few pets for a group join a shared pool that any sponsor can fund once local groups are covered.</dd>
+    <dt>What the model can't do</dt><dd>It guesses attention from one photo and is often wrong. It never sets a price or judges a pet's worth.</dd>
+  </dl>
+  <p>Pet photos are CC0 stock photos from StockSnap. <a href="photos/credits.txt">Photo credits</a></p>
+  <button id="reset" type="button" class="quiet">Reset demo</button>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

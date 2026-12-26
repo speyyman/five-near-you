@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>Browser scorer check</title><pre id="o">running</pre>
+<script type="module">
+// Local only: compares the browser's scores with Python's on photos listed in out/browser_ref.json.
+const w = new Worker("../web/scorer.js", { type: "module" }), wait = new Map(); let n = 0;
+w.onmessage = ({ data }) => { wait.get(data.id)(data); wait.delete(data.id); };
+const ask = blob => new Promise(r => { wait.set(++n, r); w.postMessage({ id: n, blob }); });
+const t0 = performance.now(), first = await ask(), load = performance.now() - t0;
+if (first.error) o.textContent = "FAILED " + first.error;
+else {
+  const ref = await (await fetch("../out/browser_ref.json")).json(), gap = [], ms = [], bad = [];
+  for (const r of ref) {
+    const a = await ask(await (await fetch("../" + r.path)).blob());
+    if (a.error) { bad.push(r.path + " " + a.error); continue; }
+    gap.push(Math.abs(a.score - r.score)); ms.push(a.ms);
+  }
+  const mean = a => a.reduce((x, y) => x + y, 0) / a.length, sort = a => [...a].sort((x, y) => x - y);
+  o.textContent = `DONE\nload ${load.toFixed(0)} ms\nphotos ${gap.length}, errors ${bad.length}\ngap to Python: mean ${mean(gap).toFixed(2)}, 95% under ${sort(gap)[Math.floor(gap.length * .95)].toFixed(2)}, max ${Math.max(...gap).toFixed(2)}\nms a photo: median ${sort(ms)[ms.length >> 1].toFixed(0)}, max ${Math.max(...ms).toFixed(0)}\n${bad.join("\n")}`;
+}
+</script>

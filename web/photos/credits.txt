@@ -1,0 +1,31 @@
+Pet photos in this demo. All CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), from StockSnap, cropped and resized.
+The pets' names and details are made up.
+
+cat01.jpg  Ian Livesey  https://stocksnap.io/photo/house-cat-7C71QVWOH7
+cat02.jpg  Ian Livesey  https://stocksnap.io/photo/house-cat-4DIBKW5OPX
+cat03.jpg  Travel Photographer  https://stocksnap.io/photo/animal-face-ZUILYYNGW3
+cat04.jpg  Ghost Presenter  https://stocksnap.io/photo/kitten-animal-H7SQ64KL6T
+cat05.jpg  Nirzar Pangarkar  https://stocksnap.io/photo/cat-kitten-0A5CNJCGRF
+cat06.jpg  Caleb Woods  https://stocksnap.io/photo/cat-kitten-534P87FLH7
+cat07.jpg  Daria Nepriakhina  https://stocksnap.io/photo/cat-kitten-LFS1OAX12D
+cat08.jpg  Paul  https://stocksnap.io/photo/cat-kitten-W06FFX40Q5
+cat09.jpg  Bob Richards  https://stocksnap.io/photo/cat-kitten-ANDO7YTHVB
+cat10.jpg  Daria Nepriakhina  https://stocksnap.io/photo/kat-kitten-VAEJSLBMGM
+cat11.jpg  Chinda Sam  https://stocksnap.io/photo/cat-kitten-LH77KFTY76
+cat12.jpg  Biel Morro  https://stocksnap.io/photo/cat-kitten-DEWGA9Z2AB
+cat13.jpg  Anton Atanasov  https://stocksnap.io/photo/cat-kitten-IT8ZLJNCG3
+cat14.jpg  Liam McKay  https://stocksnap.io/photo/kitten-bow-VIOYN4OKQ9
+dog15.jpg  Joe deSousa  https://stocksnap.io/photo/dog-face-WOSSKLZCNA
+dog16.jpg  Jairo Alzate  https://stocksnap.io/photo/dog-puppy-19KEJ58BB9
+dog17.jpg  Torsten Dettlaff  https://stocksnap.io/photo/animals-puppy-OOH59BAHBL
+dog18.jpg  Freestocks.org  https://stocksnap.io/photo/dog-puppy-ZBKV58494D
+dog19.jpg  Skitter Photo  https://stocksnap.io/photo/bulldog-puppy-A6715651B3
+dog20.jpg  Caio Resende  https://stocksnap.io/photo/dog-puppy-FBDF4RCNJW
+dog21.jpg  Clark Moreland  https://stocksnap.io/photo/dog-puppy-CWQ1J40ZKB
+dog22.jpg  Dana Tentis  https://stocksnap.io/photo/puppy-dog-KOEZT7FTSR
+dog23.jpg  Caio Resende  https://stocksnap.io/photo/dog-puppy-MDDSL3PEAT
+dog24.jpg  Matt Bango  https://stocksnap.io/photo/dog-puppy-TBA5BQMCQE
+dog25.jpg  it's me neosiam  https://stocksnap.io/photo/puppy-smile-LICZUPARHU
+dog26.jpg  ela haney  https://stocksnap.io/photo/black-puppy-WR0AOMZ11V
+dog27.jpg  Mpho Mojapelo  https://stocksnap.io/photo/dog-puppy-92XUR7W0OR
+dog28.jpg  Margo Brodowicz  https://stocksnap.io/photo/dog-puppy-8MNEFJ1N2M

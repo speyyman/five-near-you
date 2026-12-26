@@ -1,0 +1,10 @@
+.venv/
+data/
+out/
+__pycache__/
+kaggle.json
+.env*
+.claude/
+.wrangler/
+web/model/attention.onnx
+docs/video.md
